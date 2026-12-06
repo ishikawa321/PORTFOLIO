@@ -1666,3 +1666,10 @@ h2 { font-size: clamp(36px, 4vw, 56px); letter-spacing: -.045em; }
   .mobile-device .chess-player { font-size: 10px; margin-block: 5px; }
   .mobile-device .chess-player b { font-size: 11px; }
 }
+
+/* Keep content clear while scrolling; retain the phone's bottom navigation. */
+.site-header { transition: top .24s ease; }
+.site-header[data-hidden="true"] { top: -100px; }
+@media (prefers-reduced-motion: reduce) {
+  .site-header { transition: none; }
+}

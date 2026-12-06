@@ -391,3 +391,26 @@ test("mobile content, navigation, project details, and narrow-screen overflow", 
     }
   }
 });
+
+
+test("header hides downwards, returns upwards and keeps mobile navigation available", async ({ page }) => {
+  for (const width of [1440, 390]) {
+    await page.setViewportSize({ width, height: 844 });
+    await page.goto("/");
+    const header = page.locator(".site-header");
+    await expect(header).toHaveAttribute("data-hidden", "false");
+    await page.evaluate(() => window.scrollTo(0, 600));
+    await expect(header).toHaveAttribute("data-hidden", "true");
+    await expect.poll(() => header.evaluate(e => e.getBoundingClientRect().bottom)).toBeLessThanOrEqual(0);
+    if (width === 390) await expect(page.getByRole("navigation")).toBeInViewport();
+    await page.evaluate(() => window.scrollTo(0, 450));
+    await expect(header).toHaveAttribute("data-hidden", "false");
+    await expect.poll(() => header.evaluate(e => e.getBoundingClientRect().top)).toBe(0);
+    await page.evaluate(() => window.scrollTo(0, 700));
+    await expect(header).toHaveAttribute("data-hidden", "true");
+    await header.getByRole("link", { name: "Steven Malnegro, home" }).focus();
+    await expect(header).toHaveAttribute("data-hidden", "false");
+    await page.evaluate(() => window.scrollTo(0, 0));
+    await expect(header).toHaveAttribute("data-hidden", "false");
+  }
+});

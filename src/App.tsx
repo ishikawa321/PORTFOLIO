@@ -43,6 +43,8 @@ function PlatformIcon({ kind }: { kind: string }) {
 }
 export default function App() {
   const [activeSection, setActiveSection] = useState("home");
+  const [headerHidden, setHeaderHidden] = useState(false);
+  const headerScrollLock = useRef(0);
   const [selected, setSelected] = useState<Project | null>(null);
   const dialog = useRef<HTMLDialogElement>(null);
   useEffect(() => {
@@ -55,9 +57,18 @@ export default function App() {
     ];
     let callback = 0;
     let currentId = "home";
+    let scrollAnchor = window.scrollY;
     const update = () => {
       callback = 0;
       const scroller = document.scrollingElement!;
+      const scrollTop = Math.max(0, scroller.scrollTop);
+      if (scrollTop < 80 || performance.now() < headerScrollLock.current) {
+        setHeaderHidden(false);
+        scrollAnchor = scrollTop;
+      } else if (Math.abs(scrollTop - scrollAnchor) >= 10) {
+        setHeaderHidden(scrollTop > scrollAnchor);
+        scrollAnchor = scrollTop;
+      }
       const atBottom =
         scroller.scrollTop + scroller.clientHeight >= scroller.scrollHeight - 8;
       const current = [...sections]
@@ -99,7 +110,15 @@ export default function App() {
       >
         <div className="site-background-shade" data-content={activeSection !== "home"} />
       </ScrollSequence>
-      <header className="site-header">
+      <header
+        className="site-header"
+        data-hidden={headerHidden}
+        onFocusCapture={() => setHeaderHidden(false)}
+        onClickCapture={() => {
+          headerScrollLock.current = performance.now() + 800;
+          setHeaderHidden(false);
+        }}
+      >
         <a href="#home" className="wordmark" aria-label="Steven Malnegro, home">
           <span className="monogram">
             sm<span>.</span>
