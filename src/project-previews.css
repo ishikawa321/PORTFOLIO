@@ -9,8 +9,8 @@
 .web-window {
   width: 100%;
   min-width: 450px;
-  background: #f6f5ef;
-  color: #32352d;
+  background: #f5f7fb;
+  color: #252d3a;
   border-radius: 6px 6px 0 0;
   overflow: hidden;
   transform: perspective(1000px) rotateY(-4deg) rotateX(3deg) rotateZ(-3deg);
@@ -24,8 +24,8 @@
   padding: 0 12px;
   border-bottom: 1px solid #0000000b;
   font-size: 7px;
-  color: #8b8a80;
-  background: #f0efe8;
+  color: #788395;
+  background: #e9edf3;
 }
 .window-dots {
   display: flex;
@@ -35,7 +35,7 @@
   width: 5px;
   height: 5px;
   border-radius: 50%;
-  background: #c8c7be;
+  background: #adb6c4;
 }
 .web-body {
   display: grid;
@@ -43,7 +43,7 @@
   min-height: 315px;
 }
 .web-body aside {
-  background: #ebece3;
+  background: #edf0f6;
   padding: 20px 10px;
   position: relative;
 }
@@ -62,7 +62,7 @@
 .micro-label {
   font-size: 6px;
   letter-spacing: 0.1em;
-  color: #929486;
+  color: #8791a2;
 }
 .web-body aside p {
   font-size: 7px;
@@ -71,14 +71,14 @@
   margin-block: 3px;
 }
 .web-body .mock-active {
-  color: #45533a;
-  background: #d8dfca;
+  color: #3b5dd4;
+  background: #dce5ff;
 }
 .sidebar-bottom {
   position: absolute;
   bottom: 15px;
   left: 14px;
-  color: #707466;
+  color: #8b96a7;
   font-size: 7px;
 }
 .web-main {
@@ -97,7 +97,7 @@
 }
 .mock-heading > span {
   font-size: 6px;
-  border: 1px solid #d5d7cc;
+  border: 1px solid #d9dfea;
   padding: 5px;
 }
 .mock-stats {
@@ -107,13 +107,13 @@
   margin-block: 16px 14px;
 }
 .mock-stats > div {
-  border: 1px solid #dcdfd3;
+  border: 1px solid #dfe5ee;
   border-radius: 3px;
   padding: 10px 8px;
 }
 .mock-stats small {
   font-size: 6px;
-  color: #93978c;
+  color: #8691a3;
   display: block;
   margin-bottom: 8px;
 }
@@ -128,13 +128,13 @@
 .mock-stats b span {
   font-family: "Inter", sans-serif;
   font-size: 5px;
-  color: #5a7e42;
+  color: #4268d6;
 }
 .mock-chart {
-  background: #fffefa;
+  background: #ffffff;
   padding: 12px;
   border-radius: 4px;
-  border: 1px solid #e4e4db;
+  border: 1px solid #e5eaf3;
 }
 .mock-chart > div:first-child {
   display: flex;
@@ -144,7 +144,7 @@
 }
 .mock-chart > div:first-child > span {
   font-size: 5px;
-  color: #989b90;
+  color: #8a95a7;
 }
 .mock-chart svg {
   width: 100%;
@@ -154,14 +154,14 @@
     0deg,
     transparent,
     transparent 27px,
-    #9499891a 28px
+    #6b7c9712 28px
   );
 }
 .chart-months {
   display: flex;
   justify-content: space-between;
   font-size: 5px;
-  color: #9a9e91;
+  color: #929dad;
 }
 .mock-table {
   margin-top: 14px;
@@ -175,17 +175,17 @@
   justify-content: space-between;
   font-size: 6px;
   padding-block: 8px;
-  border-bottom: 1px solid #e1e3d8;
+  border-bottom: 1px solid #e4e9f1;
 }
 .mock-table i {
   display: inline-block;
   width: 4px;
   height: 4px;
-  background: #9caa87;
+  background: #6e8bef;
   margin-right: 4px;
 }
 .mock-table > div > span:nth-child(2) {
-  color: #7c9165;
+  color: #5774bf;
 }
 .art-mobile {
   background: #bdb3a1;
@@ -198,10 +198,10 @@
   width: 208px;
   min-width: 208px;
   height: 420px;
-  border: 5px solid #33362b;
+  border: 5px solid #1c2028;
   border-radius: 30px;
-  background: #f8f6ec;
-  color: #384332;
+  background: #fbfcff;
+  color: #29344a;
   box-shadow: 15px 20px 30px #332e3440;
   position: relative;
   transform: rotate(8deg) translateX(17px);
@@ -212,7 +212,7 @@
   top: 6px;
   width: 60px;
   height: 15px;
-  background: #33362b;
+  background: #1c2028;
   border-radius: 14px;
 }
 .phone-top {
@@ -232,7 +232,7 @@
 }
 .phone-content > p {
   font-size: 6px;
-  color: #8c9383;
+  color: #8b94a5;
   margin-top: 5px;
 }
 .habit-ring {
@@ -242,12 +242,12 @@
   height: 110px;
   border-radius: 50%;
   margin: 20px auto;
-  background: conic-gradient(#81946a 0deg 220deg, #e4e7d6 220deg);
+  background: conic-gradient(#577cff 0deg 220deg, #e6ebf5 220deg);
 }
 .habit-ring > div {
   width: 94px;
   height: 94px;
-  background: #f8f6ec;
+  background: #fbfcff;
   border-radius: 50%;
   display: flex;
   flex-direction: column;
@@ -260,20 +260,20 @@
   font-weight: 500;
 }
 .habit-ring b > span {
-  color: #9da58e;
+  color: #8d9bb5;
   font-size: 15px;
 }
 .habit-ring small {
   font-size: 5px;
   letter-spacing: 0.1em;
-  color: #969e89;
+  color: #929cb0;
   margin-top: 3px;
 }
 .habit-item {
   display: flex;
   align-items: center;
   gap: 7px;
-  border-bottom: 1px solid #e4e6d9;
+  border-bottom: 1px solid #e8edf5;
   padding-block: 10px;
   font-size: 7px;
 }
@@ -283,25 +283,25 @@
   width: 23px;
   height: 23px;
   border-radius: 7px;
-  background: #e7ebdb;
-  color: #7f906a;
+  background: #e9eeff;
+  color: #577cff;
   font-size: 14px;
 }
 .habit-item small {
   display: block;
-  color: #9ca28f;
+  color: #929caf;
   font-size: 5px;
   margin-top: 4px;
 }
 .habit-item > b {
   margin-left: auto;
-  color: #7b8c66;
+  color: #577cff;
 }
 .habit-item > i {
   margin-left: auto;
   width: 10px;
   height: 10px;
-  border: 1px solid #b3baa2;
+  border: 1px solid #c4cee3;
   border-radius: 50%;
 }
 .phone-nav {
@@ -309,10 +309,10 @@
   justify-content: space-around;
   margin-top: 14px;
   font-size: 6px;
-  color: #909b80;
+  color: #98a3b6;
 }
 .phone-nav b {
-  color: #48593a;
+  color: #577cff;
 }
 .art-caption {
   position: absolute;
@@ -344,20 +344,20 @@
 .desktop-window {
   width: 100%;
   min-width: 470px;
-  background: #252720;
-  color: #d1d4c8;
-  border: 1px solid #6f736055;
+  background: #171b23;
+  color: #dce3f2;
+  border: 1px solid #ffffff25;
   border-radius: 7px;
   overflow: hidden;
   transform: rotate(-3deg);
   box-shadow: 10px 20px 30px #1b1d2240;
 }
 .desktop-window .window-top {
-  background: #2e3127;
+  background: #202633;
   border-color: #ffffff06;
 }
 .desktop-window .window-dots i {
-  background: #656b56;
+  background: #647088;
 }
 .desktop-body {
   display: grid;
@@ -365,7 +365,7 @@
   min-height: 285px;
 }
 .desktop-body aside {
-  background: #22241d;
+  background: #141821;
   border-right: 1px solid #577cff10;
   padding: 18px 10px;
   position: relative;
@@ -374,14 +374,14 @@
   display: flex;
   align-items: center;
   gap: 7px;
-  color: #b1bd8d;
+  color: #90a7ff;
   font-family: "Space Grotesk", sans-serif;
   font-size: 22px;
   margin-bottom: 27px;
 }
 .app-brand > span {
   font-size: 13px;
-  color: #d8ddcb;
+  color: #e4eaff;
   letter-spacing: -0.05em;
 }
 .desktop-body aside p {
@@ -389,8 +389,8 @@
   padding: 9px 6px;
 }
 .desktop-body aside .mock-active {
-  background: #bccf8e12;
-  color: #c9d5b2;
+  background: #577cff18;
+  color: #c5d2ff;
   border-radius: 3px;
 }
 .desktop-main {
@@ -412,10 +412,10 @@
   font-size: 7px;
   border-bottom: 1px solid #ffffff0d;
   padding-bottom: 8px;
-  color: #8c9380;
+  color: #8c99b1;
 }
 .board-tabs b {
-  color: #c7d3ac;
+  color: #c5d2ff;
   font-weight: 500;
 }
 .board {
@@ -429,14 +429,14 @@
   font-weight: 400;
   font-size: 7px;
   padding-bottom: 8px;
-  color: #b7beaa;
+  color: #bdc9dd;
 }
 .board-column > b span {
-  color: #707960;
+  color: #76849d;
 }
 .task {
-  background: #303329;
-  border: 1px solid #d0dab414;
+  background: #252c39;
+  border: 1px solid #ffffff0d;
   border-radius: 4px;
   padding: 10px 8px;
   margin-bottom: 8px;
@@ -445,7 +445,7 @@
   display: block;
   height: 3px;
   width: 24px;
-  background: #b3bc8e;
+  background: #7e99ff;
   border-radius: 2px;
   margin-bottom: 8px;
 }
@@ -453,25 +453,164 @@
   font-size: 7px;
   font-weight: 500;
   margin-bottom: 7px;
-  color: #d4d9c7;
+  color: #e4eaff;
 }
 .task p {
   font-size: 5px;
-  color: #919a81;
+  color: #93a1b9;
   margin-bottom: 12px;
 }
 .task-tag {
   font-size: 4px;
-  color: #abb993;
-  background: #bbd08f10;
+  color: #a5baff;
+  background: #577cff15;
   padding: 3px 4px;
   border-radius: 2px;
 }
 .task-checks {
-  color: #8d977e;
+  color: #94a2bd;
   font-size: 5px;
 }
 .add-task {
   font-size: 6px;
-  color: #79846a;
+  color: #8594b0;
+}
+
+/* Finishing details for the three original interface studies. */
+.web-window,
+.desktop-window {
+  border-radius: 9px;
+  box-shadow:
+    0 28px 50px #0a14294a,
+    0 1px 0 #ffffff50 inset;
+}
+.window-top {
+  height: 28px;
+}
+.window-dots i:nth-child(1) {
+  background: #e8a0a0;
+}
+.window-dots i:nth-child(2) {
+  background: #e2c187;
+}
+.window-dots i:nth-child(3) {
+  background: #94bfa7;
+}
+.browser-address {
+  background: #ffffffa0;
+  border: 1px solid #d6dce680;
+  border-radius: 4px;
+  width: 55%;
+  padding: 3px 8px;
+  text-align: center;
+}
+.mock-stats > div {
+  border-radius: 5px;
+  background: #fff;
+}
+.mock-stats b {
+  letter-spacing: -0.035em;
+}
+.mock-chart {
+  border-radius: 6px;
+}
+.phone {
+  height: 454px;
+  border-width: 5px;
+  border-radius: 32px;
+  box-shadow:
+    2px 3px 0 #a4aabb,
+    0 25px 38px #18264038;
+}
+.phone::after {
+  content: "";
+  position: absolute;
+  top: 70px;
+  right: -7px;
+  width: 2px;
+  height: 33px;
+  border-radius: 2px;
+  background: #303642;
+}
+.phone-content {
+  padding-top: 14px;
+}
+.phone-content h4 {
+  font-size: 26px;
+}
+.week-strip {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 3px;
+  margin-top: 15px;
+}
+.week-strip > span {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 6px 2px;
+  gap: 5px;
+  color: #9aa5b8;
+  font-size: 5px;
+  border-radius: 12px;
+}
+.week-strip b {
+  color: #67758d;
+  font-size: 7px;
+  font-weight: 500;
+}
+.week-strip .selected-day {
+  background: #577cff;
+  color: #dbe4ff;
+}
+.week-strip .selected-day b {
+  color: #fff;
+}
+.habit-ring {
+  width: 96px;
+  height: 96px;
+  margin-block: 15px;
+}
+.habit-ring > div {
+  width: 84px;
+  height: 84px;
+}
+.habit-ring b {
+  font-size: 29px;
+}
+.habit-item {
+  padding-block: 9px;
+}
+.phone-nav {
+  margin-top: 13px;
+}
+.desktop-window .window-top {
+  background: #222937;
+}
+.desktop-titlebar {
+  color: #9eacc4;
+}
+.desktop-body {
+  min-height: 310px;
+}
+.desktop-body aside {
+  border-right-color: #ffffff0c;
+}
+.desktop-main {
+  padding-top: 23px;
+}
+.task {
+  border-radius: 6px;
+  box-shadow: 0 3px 6px #0001;
+}
+.task > i {
+  height: 3px;
+  width: 20px;
+  background: #7e99ff;
+}
+.board-column:nth-child(2) .task > i {
+  background: #a69de1;
+}
+.board-column:nth-child(3) .task > i {
+  background: #75b4ac;
 }

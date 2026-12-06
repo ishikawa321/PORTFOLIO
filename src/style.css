@@ -1327,3 +1327,116 @@ body:has(dialog[open]) {
     font-size: 14px;
   }
 }
+
+/* Recognizable brand marks replace the written technology lists. */
+.skill-group > .skill-logo-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, 64px);
+  gap: 12px;
+}
+.skill-logo {
+  position: relative;
+  display: inline-grid;
+  place-items: center;
+  width: 64px;
+  height: 64px;
+  flex-shrink: 0;
+  padding: 14px;
+  background: #1111118c;
+  border: 1px solid #ffffff30;
+  border-radius: 12px;
+  color: #fff;
+  transition:
+    border-color 0.2s,
+    background 0.2s,
+    transform 0.2s;
+  text-shadow: none;
+}
+.skill-logo img {
+  display: block;
+  width: 36px;
+  height: 36px;
+  object-fit: contain;
+}
+.skill-logo:hover,
+.skill-logo:focus-visible {
+  background: #171a23d9;
+  border-color: #9fb3ff8c;
+  transform: translateY(-3px);
+  z-index: 3;
+}
+.logo-monochrome {
+  filter: brightness(0) invert(1);
+}
+.skill-tooltip {
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 5;
+  width: max-content;
+  max-width: 160px;
+  padding: 7px 10px;
+  border: 1px solid #ffffff35;
+  border-radius: 5px;
+  background: #111;
+  color: #f5f5f5;
+  font-family: Inter, sans-serif;
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 1.4;
+  letter-spacing: 0;
+  box-shadow: 0 5px 16px #0005;
+  pointer-events: none;
+}
+.skill-tooltip[hidden] {
+  display: none;
+}
+.project-stack {
+  gap: 8px;
+}
+.skill-logo-compact {
+  width: 44px;
+  height: 44px;
+  padding: 10px;
+  border-radius: 8px;
+  background: #11111165;
+}
+.skill-logo-compact img {
+  width: 24px;
+  height: 24px;
+}
+.project-stack .skill-tooltip {
+  color: #fff;
+  font-size: 12px;
+}
+.project-stack .skill-tooltip::before {
+  content: none;
+}
+.project-preview-button {
+  box-shadow: 0 12px 35px #0002;
+}
+.art-web {
+  background: radial-gradient(ellipse at 20% 0, #b3bbc9, #7c879a 85%);
+}
+.art-mobile {
+  background: linear-gradient(135deg, #e7ebf2, #c3cbd9);
+}
+.art-desktop {
+  background: radial-gradient(ellipse at 70% 0, #56657c, #303b4c 85%);
+}
+@media (max-width: 767px) {
+  .skill-group > .skill-logo-grid {
+    grid-template-columns: repeat(auto-fill, 60px);
+    gap: 12px;
+  }
+  .skill-logo:not(.skill-logo-compact) {
+    width: 60px;
+    height: 60px;
+    padding: 13px;
+  }
+  .skill-logo:not(.skill-logo-compact) img {
+    width: 34px;
+    height: 34px;
+  }
+}

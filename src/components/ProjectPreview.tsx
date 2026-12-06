@@ -1,12 +1,15 @@
+import { useId } from "react";
+
 export default function ProjectPreview({
   kind,
 }: {
   kind: "web" | "mobile" | "desktop";
 }) {
+  const chartId = useId();
   if (kind === "mobile")
     return (
       <div className="project-art art-mobile" aria-hidden="true">
-        <span className="art-caption">A little better, every day.</span>
+        <span className="art-caption">A better everyday.</span>
         <div className="phone">
           <div className="phone-camera" />
           <div className="phone-top">
@@ -17,6 +20,17 @@ export default function ProjectPreview({
             <span className="micro-label">MONDAY, A FRESH START</span>
             <h4>Hello, you.</h4>
             <p>Make a little space for yourself.</p>
+            <div className="week-strip">
+              {["M", "T", "W", "T", "F", "S", "S"].map((day, index) => (
+                <span
+                  key={index}
+                  className={index === 0 ? "selected-day" : undefined}
+                >
+                  {day}
+                  <b>{12 + index}</b>
+                </span>
+              ))}
+            </div>
             <div className="habit-ring">
               <div>
                 <b>
@@ -70,7 +84,9 @@ export default function ProjectPreview({
               <i />
               <i />
             </span>
-            <span>Deskflow — My workspace</span>
+            <span className="desktop-titlebar">
+              Deskflow / Personal workspace
+            </span>
             <span>⌘</span>
           </div>
           <div className="desktop-body">
@@ -150,7 +166,7 @@ export default function ProjectPreview({
             <i />
             <i />
           </span>
-          <span>gather / overview</span>
+          <span className="browser-address">gather.app / overview</span>
           <span>•••</span>
         </div>
         <div className="web-body">
@@ -200,19 +216,19 @@ export default function ProjectPreview({
               </div>
               <svg viewBox="0 0 500 135" preserveAspectRatio="none">
                 <defs>
-                  <linearGradient id="chart-fill" x1="0" y1="0" x2="0" y2="1">
-                    <stop offset="0%" stopColor="#82966a" stopOpacity=".25" />
-                    <stop offset="100%" stopColor="#82966a" stopOpacity="0" />
+                  <linearGradient id={chartId} x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stopColor="#577cff" stopOpacity=".25" />
+                    <stop offset="100%" stopColor="#577cff" stopOpacity="0" />
                   </linearGradient>
                 </defs>
                 <path
                   d="M0 110 C35 112 45 85 75 92 C110 104 120 70 150 78 C180 86 190 50 220 62 C250 74 260 40 290 50 C320 60 335 25 365 35 C395 45 410 15 440 25 C470 35 480 10 500 8 V135 H0Z"
-                  fill="url(#chart-fill)"
+                  fill={`url(#${chartId})`}
                 />
                 <path
                   d="M0 110 C35 112 45 85 75 92 C110 104 120 70 150 78 C180 86 190 50 220 62 C250 74 260 40 290 50 C320 60 335 25 365 35 C395 45 410 15 440 25 C470 35 480 10 500 8"
                   fill="none"
-                  stroke="#82966a"
+                  stroke="#577cff"
                   strokeWidth="3"
                 />
               </svg>

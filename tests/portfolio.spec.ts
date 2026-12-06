@@ -1,5 +1,58 @@
 import { expect, test } from "@playwright/test";
 
+test("all skill logos load locally and reveal names through keyboard and phone taps", async ({
+  browser,
+}) => {
+  for (const mobile of [false, true]) {
+    const context = await browser.newContext({
+      viewport: { width: mobile ? 390 : 1440, height: 844 },
+      isMobile: mobile,
+      hasTouch: mobile,
+    });
+    const page = await context.newPage();
+    await page.goto("/");
+    const skills = page.locator("#skills");
+    await skills.scrollIntoViewIfNeeded();
+    await expect(skills.locator(".skill-logo")).toHaveCount(17);
+    const broken = await skills
+      .locator(".skill-logo img")
+      .evaluateAll(async (images) => {
+        const results = await Promise.all(
+          images.map(async (element) => {
+            const image = element as HTMLImageElement;
+            try {
+              await image.decode();
+              return image.naturalWidth > 0 ? null : image.src;
+            } catch {
+              return image.src;
+            }
+          }),
+        );
+        return results.filter(Boolean);
+      });
+    expect(broken).toEqual([]);
+    for (const name of ["HTML", "React", "C#", "Avalonia", "GitHub"]) {
+      const logo = skills.getByRole("button", { name, exact: true });
+      if (mobile) await logo.tap();
+      else await logo.focus();
+      await expect(logo.getByRole("tooltip")).toBeVisible();
+      await expect(logo.getByRole("tooltip")).toHaveText(name);
+      const bounds = await logo.boundingBox();
+      expect(bounds!.width).toBeGreaterThanOrEqual(44);
+      expect(bounds!.height).toBeGreaterThanOrEqual(44);
+    }
+    await page.screenshot({
+      path: `test-results/skill-logos-${mobile ? "mobile" : "desktop"}.png`,
+    });
+    expect(
+      await page.evaluate(
+        () => document.documentElement.scrollWidth <= innerWidth,
+      ),
+    ).toBe(true);
+    await context.close();
+  }
+});
+
 test("mobile navigation has accessible targets and follows the current section", async ({
   page,
 }) => {

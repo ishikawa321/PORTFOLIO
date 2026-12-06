@@ -6,13 +6,14 @@ The design uses neutral black (`#111111`), soft white (`#F2F2F2`), and restraine
 
 ## Responsive design
 
-The desktop layout uses an editorial type scale, an asymmetric project grid, readable text columns, and consistent section spacing. All portfolio sections remain transparent so the fixed portrait stays visible. Concept interface styling lives in `src/project-previews.css`; page layout and responsive rules live in `src/style.css`.
+The desktop layout uses an editorial type scale, an asymmetric project grid, readable text columns, and consistent section spacing. Project concepts use refined browser, phone, and desktop frames, coordinated interface colors, weekly habit controls, and unique SVG chart IDs so gallery and modal previews render correctly together. All portfolio sections remain transparent so the fixed portrait stays visible. Concept interface styling lives in `src/project-previews.css`; page layout and responsive rules live in `src/style.css`.
 
 On screens below 768px, the same navigation moves to a bottom bar with safe-area spacing and touch targets above 44px. The current section is marked with `aria-current`. Projects and content become a single column, footer padding keeps the final content clear of the navigation, and project dialogs retain native focus management and keyboard dismissal. Reduced-motion behavior is preserved.
 
 ## Customize portfolio content
 
 - **Personal copy and sections:** edit `src/App.tsx`. The supplied education and experience are included without invented dates, metrics, or testimonials.
+- **Technology logos:** the 17 skills use local SVG brand marks in `public/skills/`, rendered by `src/components/SkillLogo.tsx`. Hover, keyboard focus, or tap an icon to reveal its name; accessible names are present for screen readers. Compact logos also identify project stacks. When adding a skill, add its SVG and filename mapping to `SkillLogo.tsx`. Sources and licenses are included in `public/skills/ATTRIBUTION.md`; there are no runtime icon-CDN requests.
 - **Skills and projects:** edit `src/portfolio.ts`. Gather, Daylight, and Deskflow are clearly labeled illustrative concepts, not claimed completed client projects. Replace their titles, descriptions, stacks, and concept artwork with your actual work when ready. Set `liveUrl` and `sourceUrl` to real HTTPS URLs to show working project links inside the detail dialog; null values hide those links. Update the concept labels and section introduction in `src/App.tsx` when replacing concepts with real projects.
 - **Project artwork:** `src/components/ProjectPreview.tsx` contains original CSS interface illustrations. These are nonfunctional decorative previews; opening a card shows its details in an accessible native dialog with Escape-to-close and focus restoration.
 - **Contact:** the email address and primary email buttons open Gmail compose in a new tab, with `malnegrosteven01@gmail.com` already in the recipient field. Visitors may need to sign in to Gmail. A separate "Use your email app instead" link uses `mailto:` for visitors with a configured email client. Mobile touch tests verify that tapping the address opens the expected compose URL; tests stub Gmail instead of accessing an account. WhatsApp uses `https://wa.me/639273465701`.
@@ -135,6 +136,7 @@ The suite checks:
 - A missing first image recovering to a real neighboring frame.
 - Reduced-motion static rendering, no long hero scroll runway or background sequence preload, and live preference changes.
 - A fixed full-viewport canvas across About, Work, and Contact on desktop/mobile, continuing frame progression between sections and reversing when returning up the page.
+- All 17 local logo images loading successfully, keyboard/mobile name tooltips, and touch-target sizes.
 - Desktop/mobile anchor navigation; concept dialogs, Escape-to-close, and restored focus; correct email/WhatsApp destinations; no page overflow at 320, 390, and 768 pixels.
 
 Screenshots are saved under the ignored `test-results/` directory. Desktop and mobile screenshots were visually inspected. Mobile checks use Chrome emulation; physical iOS/Android devices, Safari, Firefox, and an actual Vercel deployment have not been verified. Network delay and HTTP failures are simulated, not measurements of a real mobile connection.

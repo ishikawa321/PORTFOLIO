@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import ScrollSequence from "./components/ScrollSequence";
 import ProjectPreview from "./components/ProjectPreview";
+import SkillLogo from "./components/SkillLogo";
 import { projects, skillGroups, type Project } from "./portfolio";
 import frames from "./frames.json";
 
@@ -281,7 +282,7 @@ export default function App() {
                 <p className="project-description">{project.description}</p>
                 <div className="project-stack">
                   {project.stack.map((skill) => (
-                    <span key={skill}>{skill}</span>
+                    <SkillLogo key={skill} name={skill} compact />
                   ))}
                 </div>
               </article>
@@ -306,9 +307,9 @@ export default function App() {
               {skillGroups.map((group) => (
                 <div className="skill-group" key={group.name}>
                   <h3>{group.name}</h3>
-                  <div>
+                  <div className="skill-logo-grid">
                     {group.items.map((skill) => (
-                      <span key={skill}>{skill}</span>
+                      <SkillLogo key={skill} name={skill} />
                     ))}
                   </div>
                 </div>
@@ -467,7 +468,7 @@ export default function App() {
               <p>{selected.details}</p>
               <div className="project-stack">
                 {selected.stack.map((skill) => (
-                  <span key={skill}>{skill}</span>
+                  <SkillLogo key={skill} name={skill} compact />
                 ))}
               </div>
               <div className="dialog-links">
