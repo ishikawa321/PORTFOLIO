@@ -13,7 +13,7 @@ test("all skill logos load locally and reveal names through keyboard and phone t
     await page.goto("/");
     const skills = page.locator("#skills");
     await skills.scrollIntoViewIfNeeded();
-    await expect(skills.locator(".skill-logo")).toHaveCount(17);
+    await expect(skills.locator(".skill-logo")).toHaveCount(18);
     const broken = await skills
       .locator(".skill-logo img")
       .evaluateAll(async (images) => {
@@ -31,12 +31,13 @@ test("all skill logos load locally and reveal names through keyboard and phone t
         return results.filter(Boolean);
       });
     expect(broken).toEqual([]);
-    for (const name of ["HTML", "React", "C#", "Avalonia", "GitHub"]) {
+    for (const name of ["HTML", "React", "Kotlin", "C#", "Avalonia", "GitHub"]) {
       const logo = skills.getByRole("button", { name, exact: true });
       if (mobile) await logo.tap();
       else await logo.focus();
       await expect(logo.getByRole("tooltip")).toBeVisible();
       await expect(logo.getByRole("tooltip")).toHaveText(name);
+      await expect(logo.locator(".skill-name")).toBeVisible();
       const bounds = await logo.boundingBox();
       expect(bounds!.width).toBeGreaterThanOrEqual(44);
       expect(bounds!.height).toBeGreaterThanOrEqual(44);
@@ -178,6 +179,10 @@ test("transparent sections preserve the portrait and email clicks address Steven
       blur: "none",
     });
   }
+  expect(await page.locator("main section[id]").evaluateAll(sections => sections.slice(0, 3).map(section => section.id))).toEqual(["home", "work", "about"]);
+  await page.getByRole("navigation").getByRole("link", { name: "Work", exact: true }).click();
+  await expect(page.locator(".site-background-shade")).toHaveAttribute("data-content", "true");
+  await expect.poll(() => page.locator(".site-background-shade").evaluate(element => Number(getComputedStyle(element, "::after").opacity))).toBeCloseTo(0.76, 2);
   const emailLinks = page.locator('a[href^="https://mail.google.com/"]');
   expect(await emailLinks.count()).toBeGreaterThanOrEqual(3);
   for (const link of await emailLinks.all())
@@ -229,7 +234,7 @@ test("the background stays full-screen and advances throughout desktop and mobil
     await page.goto("/");
     await page.evaluate(() => document.fonts.ready);
     let previousFrame = 0;
-    for (const section of ["About", "Work", "Contact"]) {
+    for (const section of ["Work", "About", "Contact"]) {
       await page
         .getByRole("navigation")
         .getByRole("link", { name: section, exact: true })
@@ -285,14 +290,14 @@ test("navigation, contact destinations, project dialogs and keyboard closing", a
     .click();
   await expect(page).toHaveURL(/#work$/);
   await expect(
-    page.getByRole("heading", { name: "Projects & experiments." }),
+    page.getByRole("heading", { name: "Selected work." }),
   ).toBeInViewport();
   await page
     .locator("#work")
     .screenshot({ path: "test-results/desktop-work.png" });
-  for (const name of ["Gather", "Daylight", "Deskflow"]) {
+  for (const name of ["Bukidnon Explore", "ATELIER.", "Water District Connect", "Audivelle", "CheckMate"]) {
     const trigger = page.getByRole("button", {
-      name: `Explore ${name} concept`,
+      name: `Explore ${name}`,
       exact: true,
     });
     await trigger.click();
@@ -301,9 +306,13 @@ test("navigation, contact destinations, project dialogs and keyboard closing", a
     await expect(
       dialog.getByRole("heading", { name, exact: true }),
     ).toBeVisible();
-    await expect(
-      dialog.getByRole("link", { name: "View live project" }),
-    ).toHaveCount(0);
+    if (name === "Audivelle" || name === "CheckMate") {
+      await expect(dialog.getByRole("link", { name: "View live project" })).toHaveCount(0);
+      await expect(dialog.locator(".project-features li")).toHaveCount(4);
+      await expect(dialog.locator("img").first()).toBeVisible();
+    } else {
+      await expect(dialog.getByRole("link", { name: "View live project" })).toBeVisible();
+    }
     await page.keyboard.press("Escape");
     await expect(dialog).not.toBeVisible();
     await expect(trigger).toBeFocused();
@@ -361,7 +370,7 @@ test("mobile content, navigation, project details, and narrow-screen overflow", 
         .locator("#work")
         .screenshot({ path: "test-results/mobile-work.png" });
       await page
-        .getByRole("button", { name: "Explore Daylight concept" })
+        .getByRole("button", { name: "Explore ATELIER." })
         .click();
       await expect(page.getByRole("dialog")).toBeVisible();
       await expect(

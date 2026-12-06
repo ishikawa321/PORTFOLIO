@@ -10,6 +10,7 @@ const logos: Record<string, string> = {
   Vite: "vitejs",
   Flutter: "flutter",
   Dart: "dart",
+  Kotlin: "kotlin",
   "C#": "csharp",
   Avalonia: "avalonia",
   Python: "python",
@@ -31,6 +32,7 @@ export default function SkillLogo({
   const [revealed, setRevealed] = useState(false);
   const labelId = useId();
   const logo = logos[name];
+  if (!logo) return <span className="technology-tag">{name}</span>;
   return (
     <button
       type="button"
@@ -59,6 +61,7 @@ export default function SkillLogo({
             : undefined
         }
       />
+      <span className="skill-name" aria-hidden="true">{name}</span>
       <span
         id={labelId}
         role="tooltip"

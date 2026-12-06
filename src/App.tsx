@@ -86,7 +86,7 @@ export default function App() {
   }, []);
   return (
     <>
-      <a className="skip-link" href="#about">
+      <a className="skip-link" href="#work">
         Skip to portfolio
       </a>
       <ScrollSequence
@@ -97,7 +97,7 @@ export default function App() {
         framing={{ x: 0.5, y: 0.22 }}
         mobileFraming={{ x: 0.52, y: 0.15 }}
       >
-        <div className="site-background-shade" />
+        <div className="site-background-shade" data-content={activeSection !== "home"} />
       </ScrollSequence>
       <header className="site-header">
         <a href="#home" className="wordmark" aria-label="Steven Malnegro, home">
@@ -175,6 +175,66 @@ export default function App() {
           </div>
         </section>
         <section
+          id="work"
+          className="section work-section page-width"
+          aria-labelledby="work-title"
+        >
+          <div className="section-heading">
+            <div>
+              <p className="eyebrow">Projects</p>
+              <h2 id="work-title">Selected work.</h2>
+            </div>
+            <p>
+              Websites and mobile apps, designed and developed by me.
+              <br className="desktop-break" /> Explore the work, from the browser to your pocket.
+            </p>
+          </div>
+          <div className="projects-grid">
+            {projects.map((project) => (
+              <article
+                className={`project project-${project.id}`}
+                key={project.id}
+              >
+                <button
+                  className="project-preview-button"
+                  aria-label={`Explore ${project.name}`}
+                  onClick={() => setSelected(project)}
+                >
+                  <ProjectPreview project={project} />
+                  <span className="preview-hint">
+                    Explore project <span aria-hidden="true">+</span>
+                  </span>
+                </button>
+                <div className="project-info">
+                  <div>
+                    <h3>
+                      <button onClick={() => setSelected(project)}>
+                        {project.name}
+                      </button>
+                    </h3>
+                    <p className="project-category">{project.category}</p>
+                  </div>
+                </div>
+                <p className="project-description">{project.description}</p>
+                <div className="project-stack">
+                  {project.stack.map((skill) => (
+                    <SkillLogo key={skill} name={skill} compact />
+                  ))}
+                </div>
+                {project.liveUrl ? (
+                  <a className="text-link project-live-link" href={project.liveUrl} target="_blank" rel="noopener noreferrer">
+                    Visit website <span aria-hidden="true">&#8599;</span>
+                  </a>
+                ) : (
+                  <button className="text-link project-live-link app-details-button" onClick={() => setSelected(project)}>
+                    View app details <span aria-hidden="true">+</span>
+                  </button>
+                )}
+              </article>
+            ))}
+          </div>
+        </section>
+        <section
           id="about"
           className="section page-width about-section"
           aria-labelledby="about-title"
@@ -220,7 +280,7 @@ export default function App() {
             {
               kind: "mobile",
               title: "Mobile applications",
-              text: "Cross-platform Flutter apps with intuitive navigation and interfaces made for a smaller screen.",
+              text: "Mobile apps built with Flutter and Kotlin, with intuitive interfaces made for a smaller screen.",
             },
             {
               kind: "desktop",
@@ -234,60 +294,6 @@ export default function App() {
               <p>{service.text}</p>
             </article>
           ))}
-        </section>
-        <section
-          id="work"
-          className="section work-section page-width"
-          aria-labelledby="work-title"
-        >
-          <div className="section-heading">
-            <div>
-              <p className="eyebrow">Projects</p>
-              <h2 id="work-title">Projects & experiments.</h2>
-            </div>
-            <p>
-              Interface concepts for web, mobile, and desktop.
-              <br className="desktop-break" /> Real project links coming soon.
-            </p>
-          </div>
-          <div className="projects-grid">
-            {projects.map((project) => (
-              <article
-                className={`project project-${project.kind}`}
-                key={project.id}
-              >
-                <button
-                  className="project-preview-button"
-                  aria-label={`Explore ${project.name} concept`}
-                  onClick={() => setSelected(project)}
-                >
-                  <ProjectPreview kind={project.kind} />
-                  <span className="preview-hint">
-                    Explore concept <span aria-hidden="true">+</span>
-                  </span>
-                </button>
-                <div className="project-info">
-                  <div>
-                    <p className="eyebrow">
-                      {project.category}{" "}
-                      <span className="concept-label">CONCEPT</span>
-                    </p>
-                    <h3>
-                      <button onClick={() => setSelected(project)}>
-                        {project.name}
-                      </button>
-                    </h3>
-                  </div>
-                </div>
-                <p className="project-description">{project.description}</p>
-                <div className="project-stack">
-                  {project.stack.map((skill) => (
-                    <SkillLogo key={skill} name={skill} compact />
-                  ))}
-                </div>
-              </article>
-            ))}
-          </div>
         </section>
         <section
           id="skills"
@@ -461,11 +467,16 @@ export default function App() {
             >
               ×
             </button>
-            <ProjectPreview kind={selected.kind} />
+            <ProjectPreview project={selected} />
             <div className="dialog-content">
-              <p className="eyebrow">{selected.category} · Concept</p>
+              <p className="eyebrow">{selected.category}</p>
               <h2 id="project-dialog-title">{selected.name}</h2>
               <p>{selected.details}</p>
+              {selected.features && (
+                <ul className="project-features">
+                  {selected.features.map((feature) => <li key={feature}>{feature}</li>)}
+                </ul>
+              )}
               <div className="project-stack">
                 {selected.stack.map((skill) => (
                   <SkillLogo key={skill} name={skill} compact />
