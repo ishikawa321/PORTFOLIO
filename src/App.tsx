@@ -41,12 +41,48 @@ function PlatformIcon({ kind }: { kind: string }) {
   );
 }
 export default function App() {
+  const [activeSection, setActiveSection] = useState("home");
   const [selected, setSelected] = useState<Project | null>(null);
   const dialog = useRef<HTMLDialogElement>(null);
   useEffect(() => {
     if (selected) dialog.current?.showModal();
     else dialog.current?.close();
   }, [selected]);
+  useEffect(() => {
+    const sections = [
+      ...document.querySelectorAll<HTMLElement>("main section[id]"),
+    ];
+    let callback = 0;
+    let currentId = "home";
+    const update = () => {
+      callback = 0;
+      const scroller = document.scrollingElement!;
+      const atBottom =
+        scroller.scrollTop + scroller.clientHeight >= scroller.scrollHeight - 8;
+      const current = [...sections]
+        .reverse()
+        .find(
+          (section) =>
+            section.getBoundingClientRect().top <= window.innerHeight * 0.38,
+        );
+      const nextId = atBottom ? "contact" : (current?.id ?? "home");
+      if (nextId !== currentId) {
+        currentId = nextId;
+        setActiveSection(nextId);
+      }
+    };
+    const schedule = () => {
+      if (!callback) callback = requestAnimationFrame(update);
+    };
+    update();
+    window.addEventListener("scroll", schedule, { passive: true });
+    window.addEventListener("resize", schedule);
+    return () => {
+      cancelAnimationFrame(callback);
+      window.removeEventListener("scroll", schedule);
+      window.removeEventListener("resize", schedule);
+    };
+  }, []);
   return (
     <>
       <a className="skip-link" href="#about">
@@ -67,12 +103,29 @@ export default function App() {
           <span className="monogram">
             sm<span>.</span>
           </span>
-          <span className="wordmark-name">STEVEN MALNEGRO</span>
+          <span className="wordmark-name">
+            Steven Malnegro<span>Independent developer</span>
+          </span>
         </a>
         <nav aria-label="Main navigation">
-          <a href="#work">Work</a>
-          <a href="#about">About</a>
-          <a href="#contact">Contact</a>
+          <a
+            href="#work"
+            aria-current={activeSection === "work" ? "location" : undefined}
+          >
+            Work
+          </a>
+          <a
+            href="#about"
+            aria-current={activeSection === "about" ? "location" : undefined}
+          >
+            About
+          </a>
+          <a
+            href="#contact"
+            aria-current={activeSection === "contact" ? "location" : undefined}
+          >
+            Contact
+          </a>
         </nav>
         <a
           href={emailHref}
@@ -90,20 +143,22 @@ export default function App() {
           aria-label="Introduction"
         >
           <div className="hero-content page-width">
-            <p className="eyebrow hero-location">Based in the Philippines</p>
+            <p className="eyebrow hero-location">
+              Independent developer / Philippines
+            </p>
             <h1>
               Steven A.
               <br />
-              Malnegro<span>.</span>
+              Malnegro
             </h1>
             <p className="hero-role">
-              Web app. Mobile app.
-              <br className="mobile-break" /> Desktop app developer.
+              Web, mobile & desktop
+              <br />
+              <span>application developer.</span>
             </p>
             <p className="hero-description">
-              BSIT graduate. Independent developer.
-              <br />
-              Open to freelance projects and commissions.
+              I turn ideas into applications people enjoy using.
+              <br /> Open for freelance projects and commissions.
             </p>
             <div className="hero-actions">
               <a href="#work" className="button button-primary">
@@ -125,24 +180,26 @@ export default function App() {
         >
           <div className="section-intro">
             <p className="eyebrow">About me</p>
-            <h2 id="about-title">Hi, I'm Steven.</h2>
+            <h2 id="about-title">
+              Good software.
+              <br />A human approach.
+            </h2>
           </div>
           <div className="about-copy">
             <p className="lead">
-              I'm Steven, a developer from the Philippines who enjoys turning
-              complex ideas into simple, useful experiences.
+              I like making things that feel straightforward to use, even when
+              the work behind them isn't.
             </p>
             <p>
-              I build for the browser, the phone, and the desktop. My interests
-              sit where thoughtful design meets practical engineering: clean
-              interfaces, cross-platform applications, and small details that
-              make software feel effortless.
+              I'm Steven, a web, mobile, and desktop app developer based in the
+              Philippines. I care about clear interfaces, reliable
+              functionality, and the details that make an application feel
+              right.
             </p>
             <p>
-              My goal is to create work that makes everyday life a little
-              easier—and keep growing with every problem I solve. Whether it's a
-              personal idea or a business ready for its next step, I like
-              building things with a reason to exist.
+              From independent commissions to my experience with Chicago-based
+              Impactaris, my approach is the same: understand the problem, build
+              with purpose, and keep improving.
             </p>
             <a className="text-link" href="#contact">
               Have an idea? Let's make it happen.
@@ -157,17 +214,17 @@ export default function App() {
             {
               kind: "web",
               title: "Web applications",
-              text: "Responsive interfaces and practical web experiences, built to feel clear and work beautifully across devices.",
+              text: "Responsive websites and web apps, from a clear first impression to the everyday workflows behind it.",
             },
             {
               kind: "mobile",
               title: "Mobile applications",
-              text: "Thoughtful, cross-platform apps that put a useful experience right in the palm of your hand.",
+              text: "Cross-platform Flutter apps with intuitive navigation and interfaces made for a smaller screen.",
             },
             {
               kind: "desktop",
               title: "Desktop applications",
-              text: "Focused tools for the bigger screen, with familiar interactions and dependable local workflows.",
+              text: "Purpose-built desktop tools with C# and Avalonia, designed around focused, practical workflows.",
             },
           ].map((service) => (
             <article className="service" key={service.kind}>
@@ -241,8 +298,8 @@ export default function App() {
               <p className="eyebrow">Skills</p>
               <h2 id="skills-title">What I work with.</h2>
               <p className="section-description">
-                Different platforms, one focus: choosing what helps the idea
-                work best.
+                A flexible toolkit for bringing the right experience to each
+                platform.
               </p>
             </div>
             <div className="skill-groups">
@@ -270,14 +327,14 @@ export default function App() {
               <br />& education.
             </h2>
             <p className="section-description">
-              A foundation in IT, experience working with a US-based company,
-              and a hands-on approach to commissioned work.
+              A foundation in information technology, shaped by real development
+              work and independent projects.
             </p>
           </div>
           <div className="timeline">
             <article>
               <div className="timeline-meta">
-                <span>PROFESSIONAL EXPERIENCE</span>
+                <span>Professional experience</span>
                 <span>Chicago, USA</span>
               </div>
               <h3>
@@ -291,7 +348,7 @@ export default function App() {
             </article>
             <article>
               <div className="timeline-meta">
-                <span>INDEPENDENT WORK</span>
+                <span>Independent work</span>
                 <span>Philippines</span>
               </div>
               <h3>Freelance & commissioned work</h3>
@@ -302,7 +359,7 @@ export default function App() {
             </article>
             <article>
               <div className="timeline-meta">
-                <span>EDUCATION</span>
+                <span>Education</span>
                 <span>Graduate</span>
               </div>
               <h3>BS in Information Technology</h3>
@@ -322,14 +379,13 @@ export default function App() {
           <div className="page-width contact-inner">
             <p className="eyebrow">Available for commissions</p>
             <h2 id="contact-title">
-              Have something
+              Let's build
               <br />
-              <em>in mind?</em>
+              <em>something useful.</em>
             </h2>
             <p>
-              Have a project in mind, a problem to solve, or a possibility to
-              explore?
-              <br className="desktop-break" /> Let's start with a conversation.
+              A new idea, an app to improve, or a project ready to start.
+              <br className="desktop-break" /> Tell me what you have in mind.
             </p>
             <div className="contact-actions">
               <a

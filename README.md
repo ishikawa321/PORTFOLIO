@@ -4,6 +4,12 @@ A React + TypeScript + Vite + Tailwind CSS portfolio for Steven A. Malnegro, a w
 
 The design uses neutral black (`#111111`), soft white (`#F2F2F2`), and restrained blue accents (`#577CFF`), self-hosted Space Grotesk headings and Inter body text. Fonts ship with the build and do not require requests to Google Fonts.
 
+## Responsive design
+
+The desktop layout uses an editorial type scale, an asymmetric project grid, readable text columns, and consistent section spacing. All portfolio sections remain transparent so the fixed portrait stays visible. Concept interface styling lives in `src/project-previews.css`; page layout and responsive rules live in `src/style.css`.
+
+On screens below 768px, the same navigation moves to a bottom bar with safe-area spacing and touch targets above 44px. The current section is marked with `aria-current`. Projects and content become a single column, footer padding keeps the final content clear of the navigation, and project dialogs retain native focus management and keyboard dismissal. Reduced-motion behavior is preserved.
+
 ## Customize portfolio content
 
 - **Personal copy and sections:** edit `src/App.tsx`. The supplied education and experience are included without invented dates, metrics, or testimonials.

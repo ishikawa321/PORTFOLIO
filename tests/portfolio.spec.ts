@@ -1,5 +1,64 @@
 import { expect, test } from "@playwright/test";
 
+test("mobile navigation has accessible targets and follows the current section", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 375, height: 667 });
+  await page.goto("/");
+  const nav = page.getByRole("navigation");
+  const bounds = await nav.boundingBox();
+  expect(bounds!.y).toBeGreaterThan(550);
+  expect(bounds!.y + bounds!.height).toBeLessThanOrEqual(667);
+  for (const name of ["Work", "About", "Contact"]) {
+    const link = nav.getByRole("link", { name, exact: true });
+    const box = await link.boundingBox();
+    expect(box!.width).toBeGreaterThanOrEqual(44);
+    expect(box!.height).toBeGreaterThanOrEqual(44);
+    await link.click();
+    await expect(link).toHaveAttribute("aria-current", "location");
+    await expect(nav.locator('[aria-current="location"]')).toHaveCount(1);
+  }
+  await page
+    .getByRole("link", { name: "Back to top", exact: true })
+    .last()
+    .click();
+  await expect(page.getByRole("heading", { level: 1 })).toBeInViewport();
+  expect(
+    await page.evaluate(
+      () => document.documentElement.scrollWidth <= innerWidth,
+    ),
+  ).toBe(true);
+});
+
+test("desktop and compact phone layouts keep headings and actions within the viewport", async ({
+  page,
+}) => {
+  for (const viewport of [
+    { width: 1920, height: 1080 },
+    { width: 375, height: 667 },
+    { width: 414, height: 896 },
+  ]) {
+    await page.setViewportSize(viewport);
+    await page.goto("/");
+    await page.evaluate(() => document.fonts.ready);
+    await expect(page.getByRole("heading", { level: 1 })).toBeInViewport();
+    await expect(
+      page.getByRole("link", { name: "View my work", exact: true }),
+    ).toBeInViewport();
+    const header = await page.locator(".site-header").boundingBox();
+    const title = await page.getByRole("heading", { level: 1 }).boundingBox();
+    expect(title!.y).toBeGreaterThan(header!.y + header!.height);
+    expect(
+      await page.evaluate(
+        () => document.documentElement.scrollWidth <= innerWidth,
+      ),
+    ).toBe(true);
+    await page.screenshot({
+      path: `test-results/refined-home-${viewport.width}.png`,
+    });
+  }
+});
+
 test("tapping the address on mobile opens Gmail with Steven as recipient", async ({
   browser,
 }) => {
